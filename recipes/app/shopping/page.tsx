@@ -1,11 +1,12 @@
 import { Suspense } from 'react'
 import { createClient } from '@/utils/supabase/server'
 import ShoppingList, { ShoppingItem } from '@/app/shoppingList'
+import { getActiveHousehold } from '@/utils/getHousehold'
 
 // 1. Ce sous-composant gère les lectures dynamiques (cookies + requête SQL)
 async function ShoppingListLoader() {
   const supabase = await createClient()
-  const householdId = 'TON_UUID_DE_FOYER'
+  const { household } = await getActiveHousehold()
 
   const { data: initialItems } = await supabase
     .from('shopping_list')
@@ -16,12 +17,12 @@ async function ShoppingListLoader() {
       is_checked,
       ingredient:ingredients ( id, name, category )
     `)
-    .eq('household_id', householdId)
+    .eq('household_id', household.id)
     .order('is_checked', { ascending: true })
 
   return (
     <ShoppingList 
-      householdId={householdId} 
+      householdId={household.id} 
       initialItems={(initialItems as unknown as ShoppingItem[]) || []} 
     />
   )
