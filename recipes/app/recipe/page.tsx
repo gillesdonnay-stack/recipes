@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { Plus } from 'lucide-react'
 import { createClient } from '@/utils/supabase/server'
 import { getActiveHousehold } from '@/utils/getHousehold'
-import RecipeCard, { RecipeWithIngredients } from '@/app/recipeCard'
+import RecipeCard from '@/app/recipeCard'
+import { RecipeWithIngredients } from '@/utils/types/recipeWithIngredients'
 
 async function RecipesListLoader() {
   const { household } = await getActiveHousehold()

@@ -4,21 +4,7 @@ import { useState } from 'react'
 import { createClient } from '@/utils/supabase/client'
 import { Users, ShoppingCart, Check, ChevronDown, ChevronUp, Trash2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-
-export type RecipeWithIngredients = {
-  id: string
-  title: string
-  servings: number
-  instructions: string | null
-  recipe_ingredients: {
-    id: string
-    quantity: number
-    unit: string
-    ingredient: {
-      name: string
-    }
-  }[]
-}
+import { RecipeWithIngredients } from '@/utils/types/recipeWithIngredients'
 
 export default function RecipeCard({ recipe }: { recipe: RecipeWithIngredients }) {
   const supabase = createClient()
@@ -73,7 +59,7 @@ export default function RecipeCard({ recipe }: { recipe: RecipeWithIngredients }
       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
         {/* Sélecteur de portions */}
         <div className="flex items-center gap-2 bg-gray-100 px-2.5 py-1.5 rounded-lg text-sm">
-          <Users className="w-4 h-4 text-gray-500" />
+          <Users className="w-4 h-4 text-black" />
           <button
             type="button"
             onClick={() => setTargetServings((s) => Math.max(1, s - 1))}
@@ -121,7 +107,7 @@ export default function RecipeCard({ recipe }: { recipe: RecipeWithIngredients }
       <button
         type="button"
         onClick={() => setExpanded(!expanded)}
-        className="w-full flex items-center justify-between text-xs font-medium text-gray-500 pt-2 border-t hover:text-gray-800"
+        className="w-full flex items-center justify-between text-xs font-medium text-black pt-2 border-t hover:text-gray-800"
       >
         <span>
           {recipe.recipe_ingredients.length} ingrédient
@@ -142,7 +128,7 @@ export default function RecipeCard({ recipe }: { recipe: RecipeWithIngredients }
               return (
                 <li key={ri.id} className="flex justify-between">
                   <span className="capitalize">{ri.ingredient.name}</span>
-                  <span className="font-medium text-gray-700">
+                  <span className="font-medium text-black">
                     {adjustedQty} {ri.unit}
                   </span>
                 </li>
@@ -152,7 +138,7 @@ export default function RecipeCard({ recipe }: { recipe: RecipeWithIngredients }
 
           {recipe.instructions && (
             <div className="text-gray-700 whitespace-pre-line leading-relaxed">
-              <p className="font-semibold text-xs uppercase text-gray-400 mb-1">
+              <p className="font-semibold text-xs uppercase text-black mb-1">
                 Préparation
               </p>
               {recipe.instructions}

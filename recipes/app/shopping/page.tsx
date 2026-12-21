@@ -1,7 +1,8 @@
 import { Suspense } from 'react'
 import { createClient } from '@/utils/supabase/server'
-import ShoppingList, { ShoppingItem } from '@/app/shoppingList'
+import ShoppingList from '@/app/shoppingList'
 import { getActiveHousehold } from '@/utils/getHousehold'
+import { ShoppingItem } from '@/utils/types/shoppingItem'
 
 // 1. Ce sous-composant gère les lectures dynamiques (cookies + requête SQL)
 async function ShoppingListLoader() {
@@ -33,7 +34,7 @@ export default function ShoppingPage() {
   return (
     <main className="max-w-md mx-auto p-4">
       <h1 className="text-2xl font-bold mb-4">Liste de courses</h1>
-      <Suspense fallback={<div className="p-4 text-gray-500">Chargement de la liste...</div>}>
+      <Suspense fallback={<div className="p-4 text-black">Chargement de la liste...</div>}>
         <ShoppingListLoader />
       </Suspense>
     </main>
